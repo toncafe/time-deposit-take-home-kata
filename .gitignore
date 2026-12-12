@@ -1,15 +1,24 @@
+# Local artifacts
 .tmp/
-node_modules/
+
+# Java / Maven
 target/
-.DS_Store
-bin/
-obj/
-__pycache__/
-.vs/
+*.class
+
+# Quarkus
+.quarkus/
+.certs/
+
+# IDE / OS
 .idea/
-package-lock.json
 .vscode/
-yarn-error.log
-npm-debug.log*
-*.iml
-*.DotSettings.user
+.DS_Store
+
+# Editor / VCS hygiene
+*.orig
+*.rej
+*.swp
+*.swo
+
+# Secrets / local env
+.env
