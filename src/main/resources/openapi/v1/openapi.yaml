@@ -1,0 +1,84 @@
+---
+openapi: 3.1.0
+info:
+  title: Time Deposit API
+  version: "1.0"
+tags:
+- name: time-deposits
+  description: Time deposit balances and interest updates
+components:
+  schemas:
+    LocalDate:
+      type: string
+      format: date
+      examples:
+      - 2022-03-10
+    TimeDepositResponse:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        planType:
+          type: string
+        balance:
+          type: number
+          format: double
+        openedDate:
+          $ref: "#/components/schemas/LocalDate"
+        lastInterestAppliedDate:
+          $ref: "#/components/schemas/LocalDate"
+        withdrawals:
+          type: array
+          items:
+            $ref: "#/components/schemas/WithdrawalResponse"
+    WithdrawalResponse:
+      type: object
+      properties:
+        amount:
+          type: number
+          format: double
+        date:
+          $ref: "#/components/schemas/LocalDate"
+paths:
+  /api/v1/time-deposits:
+    get:
+      summary: Retrieve all time deposits
+      tags:
+      - time-deposits
+      responses:
+        "200":
+          description: All time deposits
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TimeDepositResponse"
+  /api/v1/time-deposits/balance-updates:
+    post:
+      summary: "Apply interest for an as-of date, defaulting to today in UTC"
+      tags:
+      - time-deposits
+      parameters:
+      - description: As-of date in ISO-8601 (yyyy-MM-dd); defaults to today in UTC
+        in: query
+        name: date
+        required: false
+        schema:
+          format: date
+          type: string
+      responses:
+        "200":
+          description: Updated time deposits
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TimeDepositResponse"
+servers:
+- url: http://localhost:8080
+  description: Auto generated value
+- url: http://0.0.0.0:8080
+  description: Auto generated value

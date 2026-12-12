@@ -1,5 +1,6 @@
 package org.ikigaidigital.application.service;
 
+import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.transaction.Transactional;
 import org.ikigaidigital.application.port.in.ApplyBalanceUpdates;
 import org.ikigaidigital.application.port.in.GetTimeDeposits;
@@ -12,6 +13,7 @@ import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
+@ApplicationScoped
 public class TimeDepositService implements GetTimeDeposits, ApplyBalanceUpdates {
     private final TimeDepositRepository repository;
     private final TimeDepositCalculator calculator;

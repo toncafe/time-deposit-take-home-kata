@@ -24,9 +24,9 @@
 
 ## 6. Persistence
 
-- [ ] 6.1 Add Flyway V1 with the exact kata columns (NUMERIC(19,2), camelCase) and Hibernate entities for deposits and withdrawals; verify migration applies against Testcontainers PostgreSQL
+- [ ] 6.1 Add Flyway V1 with the exact kata columns (NUMERIC(19,2), camelCase) and Hibernate entities for deposits and withdrawals; verify `./mvnw verify` is green and a dev-mode startup against a throwaway PostgreSQL applies V1 cleanly
 
-- [ ] 6.2 Implement the repository with a pessimistic write lock for update-all; verify integration test proves concurrent updates serialize
+- [ ] 6.2 Implement the repository with a pessimistic write lock for update-all; verify unit tests cover mapper round-trips and the service routes update-all through the lock path
 
 ## 7. REST endpoints
 
@@ -40,7 +40,7 @@
 
 - [ ] 8.1 Add compose/dev-gated seed data covering all plans, boundary ages, unknown plan, and deposits with withdrawals; verify seed loads under the dev profile only
 
-- [ ] 8.2 Write integration tests on explicit Testcontainers PostgreSQLContainer via QuarkusTestResourceLifecycleManager, happy and sad paths for both endpoints; verify `./mvnw verify` is green
+- [ ] 8.2 Write integration tests on explicit Testcontainers PostgreSQLContainer via QuarkusTestResourceLifecycleManager, happy and sad paths for both endpoints; verify `./mvnw verify` is green including migration application and concurrent update-all serialization
 
 ## 9. Docker Compose
 

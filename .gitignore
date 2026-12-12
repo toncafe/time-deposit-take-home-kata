@@ -23,3 +23,6 @@ target/
 
 # Secrets / local env
 .env
+
+# Redundant OpenAPI serialization (the committed contract is openapi.yaml)
+src/main/resources/openapi/v1/openapi.json
