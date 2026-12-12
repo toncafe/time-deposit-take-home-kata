@@ -60,8 +60,7 @@
 
 ## 13. Docs
 
-- [ ] 13.1 Write README (run instructions, Swagger usage, scope exclusions), ASSUMPTIONS.md (A1–A14), and AI_USAGE.md (setup, models per agent, token counts, cost); verify links and commands run as written
-
+- [x] 13.1 Write README (run instructions, Swagger usage, scope exclusions), ASSUMPTIONS.md (A1–A14), and AI_USAGE.md (setup, models per agent, token counts, cost); verify links and commands run as written
 ## 14. Archive
 
 - [ ] 14.1 Archive 001-time-deposit-api into openspec/changes/archive/ and commit final specs; verify `openspec validate` and `./mvnw verify` are green
