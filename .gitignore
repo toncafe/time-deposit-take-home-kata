@@ -13,6 +13,7 @@ target/
 .idea/
 .vscode/
 .DS_Store
+*.iml
 
 # Editor / VCS hygiene
 *.orig

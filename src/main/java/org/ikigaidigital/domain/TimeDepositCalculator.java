@@ -1,4 +1,4 @@
-package org.ikigaidigital;
+package org.ikigaidigital.domain;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -7,23 +7,15 @@ import java.time.temporal.ChronoUnit;
 import java.util.List;
 
 public class TimeDepositCalculator {
+    private final InterestPolicyRegistry registry = new InterestPolicyRegistry();
+
     public void updateBalance(List<TimeDeposit> xs, LocalDate asOfDate) {
         for (int i = 0; i < xs.size(); i++) {
             double interest = 0;
             long age = ChronoUnit.DAYS.between(xs.get(i).getOpenedDate(), asOfDate);
 
             if (age > 30) {
-                if (xs.get(i).getPlanType().equals("student")) {
-                    if (age < 366) {
-                        interest += xs.get(i).getBalance() * 0.03 / 12;
-                    }
-                } else if (xs.get(i).getPlanType().equals("premium")) {
-                    if (age > 45) {
-                        interest += xs.get(i).getBalance() * 0.05 / 12;
-                    }
-                } else if (xs.get(i).getPlanType().equals("basic")) {
-                    interest += xs.get(i).getBalance() * 0.01 / 12;
-                }
+                interest += registry.policyFor(xs.get(i).getPlanType()).interest(xs.get(i), age);
             }
 
             double a2d = xs.get(i).getBalance() + (new BigDecimal(interest).setScale(2, RoundingMode.HALF_UP)).doubleValue();
