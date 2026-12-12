@@ -12,5 +12,22 @@ quarkus:
       strategy: all
   flyway:
     migrate-at-start: true
+    locations: db/migration
   smallrye-openapi:
     store-schema-directory: src/main/resources/openapi/v1
+
+"%dev":
+  quarkus:
+    flyway:
+      locations: db/migration,db/seed
+
+"%compose":
+  quarkus:
+    flyway:
+      locations: db/migration,db/seed
+
+"%test":
+  quarkus:
+    datasource:
+      devservices:
+        enabled: false
