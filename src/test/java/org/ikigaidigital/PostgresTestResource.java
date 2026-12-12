@@ -9,33 +9,29 @@ import java.sql.SQLException;
 import java.util.Map;
 
 public class PostgresTestResource implements QuarkusTestResourceLifecycleManager {
-    private static PostgreSQLContainer container;
+    private static final PostgreSQLContainer DATABASE = new PostgreSQLContainer("postgres:19")
+            .withDatabaseName("time_deposits")
+            .withUsername("postgres")
+            .withPassword("postgres");
 
     @Override
     public Map<String, String> start() {
-        if (container == null || !container.isRunning()) {
-            container = new PostgreSQLContainer("postgres:19")
-                    .withDatabaseName("time_deposits")
-                    .withUsername("postgres")
-                    .withPassword("postgres");
-            container.start();
+        if (!DATABASE.isRunning()) {
+            DATABASE.start();
         }
         return Map.of(
-                "quarkus.datasource.jdbc.url", container.getJdbcUrl(),
-                "quarkus.datasource.username", container.getUsername(),
-                "quarkus.datasource.password", container.getPassword());
+                "quarkus.datasource.jdbc.url", DATABASE.getJdbcUrl(),
+                "quarkus.datasource.username", DATABASE.getUsername(),
+                "quarkus.datasource.password", DATABASE.getPassword());
     }
 
     @Override
     public void stop() {
-        if (container != null) {
-            container.stop();
-            container = null;
-        }
+        // Shared across test classes; Ryuk reaps it at JVM exit.
     }
 
     public static Connection openConnection() throws SQLException {
         return DriverManager.getConnection(
-                container.getJdbcUrl(), container.getUsername(), container.getPassword());
+                DATABASE.getJdbcUrl(), DATABASE.getUsername(), DATABASE.getPassword());
     }
 }
