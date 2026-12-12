@@ -62,6 +62,8 @@ curl -X POST 'localhost:8080/api/v1/time-deposits/balance-updates?date=2024-02-1
 cd bruno && bru run --env compose   # e2e against a fresh compose stack (see bruno/README.md)
 ```
 
+Why Bruno: [ADR-0004](docs/adr/0004-bruno-e2e.md).
+
 ## Design
 
 Hexagonal architecture: `domain` (calculator, interest policies, model — framework-free,
