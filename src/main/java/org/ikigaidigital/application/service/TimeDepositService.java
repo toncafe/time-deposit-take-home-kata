@@ -1,5 +1,6 @@
 package org.ikigaidigital.application.service;
 
+import jakarta.transaction.Transactional;
 import org.ikigaidigital.application.port.in.ApplyBalanceUpdates;
 import org.ikigaidigital.application.port.in.GetTimeDeposits;
 import org.ikigaidigital.application.port.out.TimeDepositRepository;
@@ -27,10 +28,11 @@ public class TimeDepositService implements GetTimeDeposits, ApplyBalanceUpdates 
         return repository.findAll();
     }
 
+    @Transactional
     @Override
     public List<TimeDeposit> apply(Optional<LocalDate> asOfDate) {
         LocalDate asOf = asOfDate.orElseGet(() -> LocalDate.now(clock));
-        List<TimeDeposit> deposits = repository.findAll();
+        List<TimeDeposit> deposits = repository.findAllForUpdate();
         calculator.updateBalance(deposits, asOf);
         repository.saveAll(deposits);
         return deposits;

@@ -1,0 +1,14 @@
+quarkus:
+  datasource:
+    db-kind: postgresql
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    jdbc:
+      url: ${DB_URL:jdbc:postgresql://localhost:5432/time_deposits}
+  hibernate-orm:
+    schema-management:
+      strategy: none
+    quote-identifiers:
+      strategy: all
+  flyway:
+    migrate-at-start: true

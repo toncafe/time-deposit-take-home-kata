@@ -61,6 +61,19 @@ class TimeDepositServiceTest {
     }
 
     @Test
+    void applyReadsThroughTheForUpdatePath() {
+        TimeDeposit deposit = new TimeDeposit(6, "basic", 1000.00, LocalDate.of(2024, 1, 1));
+        InMemoryTimeDepositRepository repository = new InMemoryTimeDepositRepository(List.of(deposit));
+        TimeDepositService service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
+
+        List<TimeDeposit> result = service.apply(Optional.of(LocalDate.of(2024, 2, 15)));
+
+        assertThat(repository.findAllForUpdateCalls()).isEqualTo(1);
+        assertThat(result).containsExactly(deposit);
+        assertThat(repository.saved()).isSameAs(result);
+    }
+
+    @Test
     void allReturnsRepositoryContents() {
         TimeDeposit first = new TimeDeposit(4, "basic", 1000.00, LocalDate.of(2024, 1, 1));
         TimeDeposit second = new TimeDeposit(5, "student", 2000.00, LocalDate.of(2024, 1, 1));
@@ -68,11 +81,13 @@ class TimeDepositServiceTest {
         TimeDepositService service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
 
         assertThat(service.all()).containsExactly(first, second);
+        assertThat(repository.findAllForUpdateCalls()).isZero();
     }
 
     private static final class InMemoryTimeDepositRepository implements TimeDepositRepository {
         private final List<TimeDeposit> deposits;
         private List<TimeDeposit> saved;
+        private int forUpdateCalls;
 
         private InMemoryTimeDepositRepository(List<TimeDeposit> deposits) {
             this.deposits = deposits;
@@ -84,12 +99,22 @@ class TimeDepositServiceTest {
         }
 
         @Override
+        public List<TimeDeposit> findAllForUpdate() {
+            forUpdateCalls++;
+            return deposits;
+        }
+
+        @Override
         public void saveAll(List<TimeDeposit> deposits) {
             this.saved = deposits;
         }
 
         private List<TimeDeposit> saved() {
             return saved;
+        }
+
+        private int findAllForUpdateCalls() {
+            return forUpdateCalls;
         }
     }
 }
