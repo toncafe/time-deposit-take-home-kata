@@ -1,0 +1,134 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "architect",
+  "share": "manual",
+  "snapshots": true,
+  "providers": {
+    "ollama-cloud": {
+      "models": {
+        "deepseek-v4-pro:0813": {
+          "body": { "temperature": 0.1 },
+          "limit": { "context": 1048576, "output": 65536 }
+        },
+        "deepseek-v4.1-flash:1017": {
+          "body": { "temperature": 0.1 }
+        },
+        "gemma4:31b": {
+          "body": { "temperature": 0.1 }
+        }
+      }
+    }
+  },
+  "permissions": [
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "list", "resource": "*", "effect": "allow" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "grep", "resource": "*", "effect": "allow" },
+    { "action": "websearch", "resource": "*", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "allow" },
+    { "action": "question", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*", "effect": "ask" },
+    { "action": "edit", "resource": "src/main/java/**", "effect": "allow" },
+    { "action": "edit", "resource": "src/main/resources/**", "effect": "allow" },
+    { "action": "edit", "resource": "src/test/**", "effect": "allow" },
+    { "action": "edit", "resource": ".opencode/skills/**", "effect": "allow" },
+    { "action": "edit", "resource": ".github/**", "effect": "allow" },
+    { "action": "edit", "resource": "bruno/**", "effect": "allow" },
+    { "action": "edit", "resource": "openspec/**", "effect": "allow" },
+    { "action": "edit", "resource": "docs/**", "effect": "allow" },
+    { "action": "edit", "resource": "*.md", "effect": "allow" },
+    { "action": "edit", "resource": "docker-compose*.yml", "effect": "allow" },
+    { "action": "edit", "resource": "Dockerfile*", "effect": "allow" },
+    { "action": "edit", "resource": ".gitignore", "effect": "allow" },
+    { "action": "edit", "resource": "pom.xml", "effect": "allow" },
+    { "action": "edit", "resource": ".mvn/**", "effect": "allow" },
+    { "action": "edit", "resource": "mvnw", "effect": "allow" },
+    { "action": "edit", "resource": "mvnw.cmd", "effect": "allow" },
+    { "action": "edit", "resource": "*.env*", "effect": "deny" },
+    { "action": "edit", "resource": "*.key", "effect": "deny" },
+    { "action": "edit", "resource": ".git/**", "effect": "deny" },
+    { "action": "edit", "resource": "target/**", "effect": "deny" },
+    { "action": "subagent", "resource": "*", "effect": "allow" },
+    { "action": "skill", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "./mvnw *", "effect": "allow" },
+    { "action": "shell", "resource": "mvn *", "effect": "allow" },
+    { "action": "shell", "resource": "java *", "effect": "allow" },
+    { "action": "shell", "resource": "git status*", "effect": "allow" },
+    { "action": "shell", "resource": "git diff*", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch *", "effect": "allow" },
+    { "action": "shell", "resource": "git switch *", "effect": "allow" },
+    { "action": "shell", "resource": "git checkout *", "effect": "allow" },
+    { "action": "shell", "resource": "git mv *", "effect": "allow" },
+    { "action": "shell", "resource": "git ls-files *", "effect": "allow" },
+    { "action": "shell", "resource": "git -C * log *", "effect": "allow" },
+    { "action": "shell", "resource": "git -C * show *", "effect": "allow" },
+    { "action": "shell", "resource": "git add *", "effect": "ask" },
+    { "action": "shell", "resource": "git commit *", "effect": "ask" },
+    { "action": "shell", "resource": "git rm *", "effect": "ask" },
+    { "action": "shell", "resource": "git restore *", "effect": "ask" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "*push*", "effect": "deny" },
+    { "action": "shell", "resource": "docker compose up *", "effect": "allow" },
+    { "action": "shell", "resource": "docker compose down *", "effect": "allow" },
+    { "action": "shell", "resource": "docker compose restart *", "effect": "allow" },
+    { "action": "shell", "resource": "docker compose build *", "effect": "allow" },
+    { "action": "shell", "resource": "docker compose pull *", "effect": "allow" },
+    { "action": "shell", "resource": "docker pull *", "effect": "allow" },
+    { "action": "shell", "resource": "docker compose logs *", "effect": "allow" },
+    { "action": "shell", "resource": "docker compose ps *", "effect": "allow" },
+    { "action": "shell", "resource": "docker compose config *", "effect": "allow" },
+    { "action": "shell", "resource": "docker ps *", "effect": "allow" },
+    { "action": "shell", "resource": "docker images *", "effect": "allow" },
+    { "action": "shell", "resource": "docker logs *", "effect": "allow" },
+    { "action": "shell", "resource": "bru run *", "effect": "allow" },
+    { "action": "shell", "resource": "bru validate *", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr create *", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr view *", "effect": "allow" },
+    { "action": "shell", "resource": "gh pr status *", "effect": "allow" },
+    { "action": "shell", "resource": "npx *", "effect": "ask" },
+    { "action": "shell", "resource": "curl *", "effect": "ask" },
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "find *", "effect": "allow" },
+    { "action": "shell", "resource": "which *", "effect": "allow" },
+    { "action": "shell", "resource": "mkdir *", "effect": "allow" },
+    { "action": "shell", "resource": "cp *", "effect": "allow" },
+    { "action": "shell", "resource": "mv *", "effect": "allow" },
+    { "action": "shell", "resource": "rm *", "effect": "ask" },
+    { "action": "shell", "resource": "rm -rf /*", "effect": "deny" },
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+    { "action": "GitHub_create_pull_request", "resource": "*", "effect": "ask" },
+    { "action": "GitHub_push_files", "resource": "*", "effect": "deny" },
+    { "action": "GitHub_create_or_update_file", "resource": "*", "effect": "deny" },
+    { "action": "GitHub_merge_pull_request", "resource": "*", "effect": "ask" }
+  ],
+  "mcp": {
+    "timeout": {
+      "catalog": 120000,
+      "execution": 300000
+    },
+    "servers": {
+      "GitHub": {
+        "type": "local",
+        "command": ["npx", "-y", "@modelcontextprotocol/server-github@2025.4.8"],
+        "environment": {
+          "GITHUB_PERSONAL_ACCESS_TOKEN": "{env:GITHUB_TOKEN}"
+        }
+      },
+      "Context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "headers": {
+          "Authorization": "Bearer {env:CONTEXT7_API_KEY}"
+        }
+      }
+    }
+  },
+  "compaction": {
+    "auto": false
+  },
+  "experimental": {
+    "subagent_depth": 2
+  }
+}
