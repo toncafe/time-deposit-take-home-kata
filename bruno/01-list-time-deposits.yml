@@ -1,0 +1,79 @@
+info:
+  name: List time deposits
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/api/v1/time-deposits"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isArray
+    - expression: res.body.length
+      operator: eq
+      value: "10"
+  scripts:
+    - type: tests
+      code: |-
+        test("exposes every documented field", function() {
+          expect(res.body[0]).to.have.all.keys(
+            "id", "planType", "balance", "openedDate", "lastInterestAppliedDate", "withdrawals"
+          );
+        });
+
+        test("basic, student, premium and unknown deposits keep their seeded literals", function() {
+          const byId = (id) => res.body.find((deposit) => deposit.id === id);
+          expect(byId(2).planType).to.equal("basic");
+          expect(byId(2).balance).to.equal(1000.00);
+          expect(byId(3).planType).to.equal("student");
+          expect(byId(3).balance).to.equal(2000.00);
+          expect(byId(6).planType).to.equal("premium");
+          expect(byId(6).balance).to.equal(5000.00);
+          expect(byId(8).planType).to.equal("unknown");
+          expect(byId(8).balance).to.equal(750.00);
+          expect(byId(9).planType).to.equal("basic");
+          expect(byId(9).balance).to.equal(3000.00);
+          expect(byId(10).planType).to.equal("premium");
+          expect(byId(10).balance).to.equal(4000.00);
+        });
+
+        test("seeded opened dates yield the boundary ages", function() {
+          const byId = (id) => res.body.find((deposit) => deposit.id === id);
+          const now = new Date();
+          const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+          const ageInDays = (isoDate) => Math.round((today - Date.parse(isoDate + "T00:00:00Z")) / 86400000);
+          expect(byId(1).openedDate).to.be.a("string");
+          expect(ageInDays(byId(1).openedDate)).to.equal(30);
+          expect(ageInDays(byId(2).openedDate)).to.equal(31);
+          expect(ageInDays(byId(3).openedDate)).to.equal(45);
+          expect(ageInDays(byId(5).openedDate)).to.equal(366);
+          expect(ageInDays(byId(6).openedDate)).to.equal(46);
+          expect(ageInDays(byId(7).openedDate)).to.equal(45);
+        });
+
+        test("seeded deposits start with no interest applied", function() {
+          res.body.forEach((deposit) => {
+            expect(deposit.lastInterestAppliedDate).to.equal(null);
+          });
+        });
+
+        test("deposits with withdrawals return them literally", function() {
+          const byId = (id) => res.body.find((deposit) => deposit.id === id);
+          expect(byId(9).withdrawals).to.have.lengthOf(2);
+          expect(byId(9).withdrawals.map((withdrawal) => withdrawal.amount)).to.deep.equal([100.00, 250.00]);
+          expect(byId(10).withdrawals).to.have.lengthOf(1);
+          expect(byId(10).withdrawals[0].amount).to.equal(500.00);
+          expect(byId(2).withdrawals).to.deep.equal([]);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

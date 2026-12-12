@@ -1,0 +1,60 @@
+info:
+  name: Apply balance updates for today
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/v1/time-deposits/balance-updates"
+
+runtime:
+  assertions:
+    - expression: res.status
+      operator: eq
+      value: "200"
+    - expression: res.body
+      operator: isArray
+    - expression: res.body.length
+      operator: eq
+      value: "10"
+  scripts:
+    - type: tests
+      code: |-
+        test("basic deposit aged 31 earns 0.83 on 1000.00", function() {
+          const deposit = res.body.find((candidate) => candidate.id === 2);
+          expect(deposit.balance, "reset the database before running: docker compose down -v && docker compose up -d").to.equal(1000.83);
+          expect(deposit.lastInterestAppliedDate).to.equal(new Date().toISOString().slice(0, 10));
+        });
+
+        test("student, premium and basic deposits earn literal monthly interest", function() {
+          const byId = (id) => res.body.find((deposit) => deposit.id === id);
+          expect(byId(3).balance).to.equal(2005.00);
+          expect(byId(4).balance).to.equal(2005.00);
+          expect(byId(6).balance).to.equal(5020.83);
+          expect(byId(9).balance).to.equal(3002.50);
+          expect(byId(10).balance).to.equal(4016.67);
+        });
+
+        test("deposits outside the earning window stay unchanged", function() {
+          const byId = (id) => res.body.find((deposit) => deposit.id === id);
+          expect(byId(1).balance).to.equal(1000.00);
+          expect(byId(5).balance).to.equal(2000.00);
+          expect(byId(7).balance).to.equal(5000.00);
+          expect(byId(8).balance).to.equal(750.00);
+          expect(byId(8).lastInterestAppliedDate).to.equal(null);
+          expect(byId(5).lastInterestAppliedDate).to.equal(null);
+          expect(byId(7).lastInterestAppliedDate).to.equal(null);
+        });
+
+        test("withdrawals are unchanged by the balance update", function() {
+          const byId = (id) => res.body.find((deposit) => deposit.id === id);
+          expect(byId(9).withdrawals.map((withdrawal) => withdrawal.amount)).to.deep.equal([100.00, 250.00]);
+          expect(byId(10).withdrawals.map((withdrawal) => withdrawal.amount)).to.deep.equal([500.00]);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
