@@ -74,7 +74,7 @@
 # You can find more information about the UBI base runtime images and their configuration here:
 # https://rh-openjdk.github.io/redhat-openjdk-containers/
 ###
-FROM maven:3.9-eclipse-temurin-17 AS build
+FROM maven:3.9-eclipse-temurin-25 AS build
 WORKDIR /build
 RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
 COPY pom.xml mvnw mvnw.cmd ./
@@ -82,7 +82,7 @@ COPY .mvn .mvn
 COPY src src
 RUN ./mvnw -B -DskipTests -Dquarkus.profile=compose -Dquarkus.swagger-ui.always-include=true package
 
-FROM registry.access.redhat.com/ubi9/openjdk-17-runtime:1.24
+FROM registry.access.redhat.com/ubi9/openjdk-25-runtime:1.24
 
 ENV LANGUAGE='en_US:en'
 
