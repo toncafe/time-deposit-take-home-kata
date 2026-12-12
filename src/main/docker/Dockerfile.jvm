@@ -1,13 +1,7 @@
 ####
 # This Dockerfile is used in order to build a container that runs the Quarkus application in JVM mode
 #
-# Before building the container image run:
-#
-# ./mvnw package
-#
-# Then, build the image with:
-#
-# docker build -f src/main/docker/Dockerfile.jvm -t quarkus/time-deposit-kata-jvm .
+# The image builds itself with the Maven wrapper; no prebuilt target/ is required.
 #
 # Then run the container using:
 #
@@ -80,16 +74,24 @@
 # You can find more information about the UBI base runtime images and their configuration here:
 # https://rh-openjdk.github.io/redhat-openjdk-containers/
 ###
+FROM maven:3.9-eclipse-temurin-17 AS build
+WORKDIR /build
+RUN apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
+COPY pom.xml mvnw mvnw.cmd ./
+COPY .mvn .mvn
+COPY src src
+RUN ./mvnw -B -DskipTests -Dquarkus.profile=compose -Dquarkus.swagger-ui.always-include=true package
+
 FROM registry.access.redhat.com/ubi9/openjdk-17-runtime:1.24
 
 ENV LANGUAGE='en_US:en'
 
 
 # We make four distinct layers so if there are application changes the library layers can be re-used
-COPY --chown=185 target/quarkus-app/lib/ /deployments/lib/
-COPY --chown=185 target/quarkus-app/*.jar /deployments/
-COPY --chown=185 target/quarkus-app/app/ /deployments/app/
-COPY --chown=185 target/quarkus-app/quarkus/ /deployments/quarkus/
+COPY --chown=185 --from=build /build/target/quarkus-app/lib/ /deployments/lib/
+COPY --chown=185 --from=build /build/target/quarkus-app/*.jar /deployments/
+COPY --chown=185 --from=build /build/target/quarkus-app/app/ /deployments/app/
+COPY --chown=185 --from=build /build/target/quarkus-app/quarkus/ /deployments/quarkus/
 
 EXPOSE 8080
 USER 185

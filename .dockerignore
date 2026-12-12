@@ -1,0 +1,24 @@
+# Local artifacts
+.tmp/
+
+# Java / Maven
+target/
+
+# Build context hygiene
+.git/
+.github/
+docs/
+openspec/
+*.log
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+*.iml
+
+# Harness
+.opencode/
+
+# Secrets / local env
+.env
