@@ -12,7 +12,7 @@ import java.util.List;
 @ApplicationScoped
 public class TimeDepositJpaRepository implements TimeDepositRepository {
     private static final String FIND_ALL_WITH_WITHDRAWALS =
-            "SELECT DISTINCT d FROM TimeDepositEntity d LEFT JOIN FETCH d.withdrawals";
+            "SELECT DISTINCT d FROM TimeDepositEntity d LEFT JOIN FETCH d.withdrawals ORDER BY d.id";
 
     private final EntityManager entityManager;
 

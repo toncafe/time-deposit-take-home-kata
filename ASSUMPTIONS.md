@@ -86,6 +86,14 @@ authorization layer exists — out of scope per the brief.
 A successful balance update returns HTTP `200` with the updated deposit list as the body,
 matching the kata's endpoint contract.
 
+## A15 — Both endpoints return deposits in ascending id order
+
+The persistence queries (`findAll` and `findAllForUpdate`) share one JPQL constant and both
+carry `ORDER BY d.id`, so `GET /api/v1/time-deposits` and `POST /api/v1/time-deposits/balance-updates`
+return their lists deterministically ordered by ascending `id`. Ordering is part of the
+service contract and is pinned by an integration test that asserts a literal ascending id
+list.
+
 ## Infrastructure notes
 
 - PostgreSQL 19 (GA 2026-11-19, supported to 2031) is used for compose and Testcontainers.
