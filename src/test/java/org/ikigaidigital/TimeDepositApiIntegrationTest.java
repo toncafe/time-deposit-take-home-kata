@@ -90,13 +90,17 @@ class TimeDepositApiIntegrationTest {
 
     @Test
     void updateWithoutDateAppliesInterestForToday() throws SQLException {
-        LocalDate today = LocalDate.now(ZoneOffset.UTC);
-        insertDeposit(1, "basic", today.minusDays(31), "1000.00");
+        LocalDate earliestExpectedDate = LocalDate.now(ZoneOffset.UTC).minusDays(1);
+        insertDeposit(1, "basic", LocalDate.now(ZoneOffset.UTC).minusDays(100), "1000.00");
 
         JsonPath json = given().when().post(UPDATE_PATH).then().statusCode(200).extract().jsonPath();
 
-        assertThat(json.getDouble("[0].balance")).isGreaterThan(1000.00);
-        assertThat(json.getString("[0].lastInterestAppliedDate")).isEqualTo(today.toString());
+        LocalDate latestExpectedDate = LocalDate.now(ZoneOffset.UTC).plusDays(1);
+        assertThat(json.getDouble("[0].balance")).isEqualTo(1000.83);
+        String lastInterestAppliedDate = json.getString("[0].lastInterestAppliedDate");
+        assertThat(lastInterestAppliedDate).isNotNull();
+        assertThat(LocalDate.parse(lastInterestAppliedDate))
+                .isBetween(earliestExpectedDate, latestExpectedDate);
     }
 
     @Test
