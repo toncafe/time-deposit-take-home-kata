@@ -27,3 +27,6 @@ jobs:
 
       - name: Verify
         run: ./mvnw -B -ntp clean verify
+
+      - name: Check clean tree
+        run: git diff --exit-code && test -z "$(git status --porcelain)"

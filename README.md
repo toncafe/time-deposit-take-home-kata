@@ -65,6 +65,11 @@ cd bruno && bru run --env compose   # e2e against a fresh compose stack (see bru
 
 If Testcontainers fails under Rancher Desktop or colima, disable Ryuk: `TESTCONTAINERS_RYUK_DISABLED=true ./mvnw verify`.
 
+The build writes the generated contract to `target/openapi/openapi.yaml` and `OpenApiDriftTest`
+compares it against the committed `src/main/resources/openapi/v1/openapi.yaml`. When a contract
+change is intentional, regenerate with `./mvnw -B -DskipTests package`, copy that file over the
+committed one, and commit it. CI fails if verification mutates the tracked tree.
+
 Why Bruno: [ADR-0004](docs/adr/0004-bruno-e2e.md).
 
 ## Design

@@ -14,7 +14,7 @@ quarkus:
     migrate-at-start: true
     locations: db/migration
   smallrye-openapi:
-    store-schema-directory: src/main/resources/openapi/v1
+    store-schema-directory: target/openapi
 
 "%dev":
   quarkus:
