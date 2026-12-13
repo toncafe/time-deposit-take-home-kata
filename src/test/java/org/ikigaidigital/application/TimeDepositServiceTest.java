@@ -20,11 +20,11 @@ class TimeDepositServiceTest {
 
     @Test
     void explicitAsOfDateIsUsedAndClockIsIgnored() {
-        TimeDeposit deposit = new TimeDeposit(1, "basic", 1000.00, LocalDate.of(2024, 1, 1));
-        InMemoryTimeDepositRepository repository = new InMemoryTimeDepositRepository(List.of(deposit));
-        Clock differentClock = Clock.fixed(
+        var deposit = new TimeDeposit(1, "basic", 1000.00, LocalDate.of(2024, 1, 1));
+        var repository = new InMemoryTimeDepositRepository(List.of(deposit));
+        var differentClock = Clock.fixed(
                 LocalDate.of(2024, 3, 1).atStartOfDay(ZoneOffset.UTC).toInstant(), ZoneOffset.UTC);
-        TimeDepositService service = new TimeDepositService(repository, new TimeDepositCalculator(), differentClock);
+        var service = new TimeDepositService(repository, new TimeDepositCalculator(), differentClock);
 
         List<TimeDeposit> result = service.apply(LocalDate.of(2024, 2, 15));
 
@@ -35,9 +35,9 @@ class TimeDepositServiceTest {
 
     @Test
     void absentAsOfDateUsesClockToday() {
-        TimeDeposit deposit = new TimeDeposit(2, "basic", 1000.00, LocalDate.of(2024, 1, 1));
-        InMemoryTimeDepositRepository repository = new InMemoryTimeDepositRepository(List.of(deposit));
-        TimeDepositService service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
+        var deposit = new TimeDeposit(2, "basic", 1000.00, LocalDate.of(2024, 1, 1));
+        var repository = new InMemoryTimeDepositRepository(List.of(deposit));
+        var service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
 
         List<TimeDeposit> result = service.apply(null);
 
@@ -48,9 +48,9 @@ class TimeDepositServiceTest {
 
     @Test
     void savedDepositsAreTheMutatedList() {
-        TimeDeposit deposit = new TimeDeposit(3, "basic", 1000.00, LocalDate.of(2024, 1, 1));
-        InMemoryTimeDepositRepository repository = new InMemoryTimeDepositRepository(List.of(deposit));
-        TimeDepositService service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
+        var deposit = new TimeDeposit(3, "basic", 1000.00, LocalDate.of(2024, 1, 1));
+        var repository = new InMemoryTimeDepositRepository(List.of(deposit));
+        var service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
 
         List<TimeDeposit> result = service.apply(LocalDate.of(2024, 2, 15));
 
@@ -61,9 +61,9 @@ class TimeDepositServiceTest {
 
     @Test
     void applyReadsThroughTheForUpdatePath() {
-        TimeDeposit deposit = new TimeDeposit(6, "basic", 1000.00, LocalDate.of(2024, 1, 1));
-        InMemoryTimeDepositRepository repository = new InMemoryTimeDepositRepository(List.of(deposit));
-        TimeDepositService service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
+        var deposit = new TimeDeposit(6, "basic", 1000.00, LocalDate.of(2024, 1, 1));
+        var repository = new InMemoryTimeDepositRepository(List.of(deposit));
+        var service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
 
         List<TimeDeposit> result = service.apply(LocalDate.of(2024, 2, 15));
 
@@ -74,10 +74,10 @@ class TimeDepositServiceTest {
 
     @Test
     void allReturnsRepositoryContents() {
-        TimeDeposit first = new TimeDeposit(4, "basic", 1000.00, LocalDate.of(2024, 1, 1));
-        TimeDeposit second = new TimeDeposit(5, "student", 2000.00, LocalDate.of(2024, 1, 1));
-        InMemoryTimeDepositRepository repository = new InMemoryTimeDepositRepository(List.of(first, second));
-        TimeDepositService service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
+        var first = new TimeDeposit(4, "basic", 1000.00, LocalDate.of(2024, 1, 1));
+        var second = new TimeDeposit(5, "student", 2000.00, LocalDate.of(2024, 1, 1));
+        var repository = new InMemoryTimeDepositRepository(List.of(first, second));
+        var service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
 
         assertThat(service.all()).containsExactly(first, second);
         assertThat(repository.findAllForUpdateCalls()).isZero();

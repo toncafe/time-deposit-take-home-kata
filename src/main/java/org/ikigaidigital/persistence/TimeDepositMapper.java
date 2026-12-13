@@ -24,7 +24,7 @@ public final class TimeDepositMapper {
     }
 
     public static TimeDepositEntity toEntity(TimeDeposit deposit) {
-        TimeDepositEntity entity = new TimeDepositEntity(
+        var entity = new TimeDepositEntity(
                 deposit.getId(),
                 deposit.getPlanType(),
                 deposit.getOpenedDate(),

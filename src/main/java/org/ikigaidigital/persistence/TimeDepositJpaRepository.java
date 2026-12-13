@@ -40,7 +40,7 @@ public class TimeDepositJpaRepository implements TimeDepositRepository {
     @Override
     public void saveAll(List<TimeDeposit> deposits) {
         for (TimeDeposit deposit : deposits) {
-            TimeDepositEntity entity = entityManager.find(TimeDepositEntity.class, deposit.getId());
+            var entity = entityManager.find(TimeDepositEntity.class, deposit.getId());
             entity.setBalance(BigDecimal.valueOf(deposit.getBalance()));
             entity.setLastInterestAppliedDate(deposit.getLastInterestAppliedDate());
         }

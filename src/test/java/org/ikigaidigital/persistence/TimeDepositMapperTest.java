@@ -14,7 +14,7 @@ class TimeDepositMapperTest {
 
     @Test
     void entityMapsToDomainWithWithdrawals() {
-        TimeDepositEntity entity = new TimeDepositEntity(7, "premium",
+        var entity = new TimeDepositEntity(7, "premium",
                 LocalDate.of(2024, 1, 1), LocalDate.of(2024, 2, 15), new BigDecimal("1234.56"));
         entity.setWithdrawals(List.of(
                 new WithdrawalEntity(11, entity, new BigDecimal("100.00"), LocalDate.of(2024, 1, 10)),
@@ -34,7 +34,7 @@ class TimeDepositMapperTest {
 
     @Test
     void entityWithoutLastInterestAppliedDateMapsToNull() {
-        TimeDepositEntity entity = new TimeDepositEntity(8, "student",
+        var entity = new TimeDepositEntity(8, "student",
                 LocalDate.of(2024, 1, 1), null, new BigDecimal("2000.00"));
 
         TimeDeposit deposit = TimeDepositMapper.toDomain(entity);
@@ -46,7 +46,7 @@ class TimeDepositMapperTest {
 
     @Test
     void domainMapsToEntityWithWithdrawals() {
-        TimeDeposit deposit = new TimeDeposit(9, "basic", 1000.83,
+        var deposit = new TimeDeposit(9, "basic", 1000.83,
                 LocalDate.of(2024, 1, 1), LocalDate.of(2024, 2, 15),
                 List.of(new Withdrawal(25.50, LocalDate.of(2024, 1, 20))));
 
@@ -66,7 +66,7 @@ class TimeDepositMapperTest {
 
     @Test
     void domainRoundTripsThroughEntityWithLiteralValues() {
-        TimeDeposit deposit = new TimeDeposit(10, "unknown", 4321.09,
+        var deposit = new TimeDeposit(10, "unknown", 4321.09,
                 LocalDate.of(2023, 12, 31), null,
                 List.of(new Withdrawal(0.01, LocalDate.of(2024, 1, 1))));
 

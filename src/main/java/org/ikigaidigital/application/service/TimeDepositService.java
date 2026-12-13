@@ -32,7 +32,7 @@ public class TimeDepositService implements GetTimeDeposits, ApplyBalanceUpdates 
     @Transactional
     @Override
     public List<TimeDeposit> apply(LocalDate asOfDate) {
-        LocalDate asOf = asOfDate != null ? asOfDate : LocalDate.now(clock);
+        var asOf = asOfDate != null ? asOfDate : LocalDate.now(clock);
         List<TimeDeposit> deposits = repository.findAllForUpdate();
         calculator.updateBalance(deposits, asOf);
         repository.saveAll(deposits);

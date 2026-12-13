@@ -27,8 +27,8 @@ class InterestPolicyRegistryTest {
 
     @Test
     void withdrawalsDoNotAffectBalanceOrLastInterestDate() {
-        TimeDeposit withoutWithdrawals = new TimeDeposit(18, "basic", 1000.00, LocalDate.of(2024, 1, 1));
-        TimeDeposit withWithdrawals = new TimeDeposit(19, "basic", 1000.00, LocalDate.of(2024, 1, 1), null,
+        var withoutWithdrawals = new TimeDeposit(18, "basic", 1000.00, LocalDate.of(2024, 1, 1));
+        var withWithdrawals = new TimeDeposit(19, "basic", 1000.00, LocalDate.of(2024, 1, 1), null,
                 List.of(new Withdrawal(100.00, LocalDate.of(2024, 1, 15))));
 
         calculator.updateBalance(List.of(withoutWithdrawals), LocalDate.of(2024, 2, 15));
@@ -43,7 +43,7 @@ class InterestPolicyRegistryTest {
 
     @Test
     void withdrawalsGetterIsReadOnly() {
-        TimeDeposit deposit = new TimeDeposit(20, "basic", 1000.00, LocalDate.of(2024, 1, 1), null,
+        var deposit = new TimeDeposit(20, "basic", 1000.00, LocalDate.of(2024, 1, 1), null,
                 List.of(new Withdrawal(100.00, LocalDate.of(2024, 1, 15))));
 
         assertThatThrownBy(() -> deposit.getWithdrawals().add(new Withdrawal(1.00, LocalDate.of(2024, 1, 16))))

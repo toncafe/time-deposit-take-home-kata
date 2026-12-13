@@ -19,14 +19,14 @@ class TimeDepositResourceTest {
 
     @Test
     void getReturnsMappedDtos() {
-        TimeDeposit deposit = new TimeDeposit(
+        var deposit = new TimeDeposit(
                 7,
                 "premium",
                 1234.56,
                 LocalDate.of(2024, 1, 2),
                 LocalDate.of(2024, 2, 3),
                 List.of(new Withdrawal(50.0, LocalDate.of(2024, 1, 15))));
-        TimeDepositResource resource = new TimeDepositResource(
+        var resource = new TimeDepositResource(
                 new FakeGetTimeDeposits(List.of(deposit)),
                 new FakeApplyBalanceUpdates(List.of()));
 
@@ -43,10 +43,10 @@ class TimeDepositResourceTest {
 
     @Test
     void explicitDateIsForwardedToThePort() {
-        TimeDeposit updated = new TimeDeposit(
+        var updated = new TimeDeposit(
                 1, "basic", 1000.83, LocalDate.of(2024, 1, 1), LocalDate.of(2024, 2, 15));
-        FakeApplyBalanceUpdates apply = new FakeApplyBalanceUpdates(List.of(updated));
-        TimeDepositResource resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
+        var apply = new FakeApplyBalanceUpdates(List.of(updated));
+        var resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
 
         List<TimeDepositResponse> result = resource.updateBalances("2024-02-15");
 
@@ -56,8 +56,8 @@ class TimeDepositResourceTest {
 
     @Test
     void absentDateIsForwardedAsNull() {
-        FakeApplyBalanceUpdates apply = new FakeApplyBalanceUpdates(List.of());
-        TimeDepositResource resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
+        var apply = new FakeApplyBalanceUpdates(List.of());
+        var resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
 
         resource.updateBalances(null);
 
@@ -67,8 +67,8 @@ class TimeDepositResourceTest {
 
     @Test
     void unparseableDateIsRejectedWithoutCallingThePort() {
-        FakeApplyBalanceUpdates apply = new FakeApplyBalanceUpdates(List.of());
-        TimeDepositResource resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
+        var apply = new FakeApplyBalanceUpdates(List.of());
+        var resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
 
         assertThatThrownBy(() -> resource.updateBalances("not-a-date"))
                 .isInstanceOfSatisfying(BadRequestException.class,
