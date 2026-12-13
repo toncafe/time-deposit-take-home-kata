@@ -2,5 +2,5 @@ package org.ikigaidigital.domain;
 
 import java.time.LocalDate;
 
-public record Withdrawal(Double amount, LocalDate date) {
+public record Withdrawal(int id, Double amount, LocalDate date) {
 }

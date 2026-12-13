@@ -35,6 +35,9 @@ components:
     WithdrawalResponse:
       type: object
       properties:
+        id:
+          type: integer
+          format: int32
         amount:
           type: number
           format: double

@@ -29,7 +29,7 @@ class InterestPolicyRegistryTest {
     void withdrawalsDoNotAffectBalanceOrLastInterestDate() {
         var withoutWithdrawals = new TimeDeposit(18, "basic", 1000.00, LocalDate.of(2024, 1, 1));
         var withWithdrawals = new TimeDeposit(19, "basic", 1000.00, LocalDate.of(2024, 1, 1), null,
-                List.of(new Withdrawal(100.00, LocalDate.of(2024, 1, 15))));
+                List.of(new Withdrawal(1, 100.00, LocalDate.of(2024, 1, 15))));
 
         calculator.updateBalance(List.of(withoutWithdrawals), LocalDate.of(2024, 2, 15));
         calculator.updateBalance(List.of(withWithdrawals), LocalDate.of(2024, 2, 15));
@@ -44,9 +44,9 @@ class InterestPolicyRegistryTest {
     @Test
     void withdrawalsGetterIsReadOnly() {
         var deposit = new TimeDeposit(20, "basic", 1000.00, LocalDate.of(2024, 1, 1), null,
-                List.of(new Withdrawal(100.00, LocalDate.of(2024, 1, 15))));
+                List.of(new Withdrawal(1, 100.00, LocalDate.of(2024, 1, 15))));
 
-        assertThatThrownBy(() -> deposit.getWithdrawals().add(new Withdrawal(1.00, LocalDate.of(2024, 1, 16))))
+        assertThatThrownBy(() -> deposit.getWithdrawals().add(new Withdrawal(2, 1.00, LocalDate.of(2024, 1, 16))))
                 .isInstanceOf(UnsupportedOperationException.class);
     }
 }
