@@ -10,8 +10,13 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class InterestPolicyRegistryTest {
 
-    private final InterestPolicyRegistry registry = new InterestPolicyRegistry();
-    private final TimeDepositCalculator calculator = new TimeDepositCalculator();
+    private final InterestPolicyRegistry registry = registry();
+    private final TimeDepositCalculator calculator = new TimeDepositCalculator(registry);
+
+    private static InterestPolicyRegistry registry() {
+        return new InterestPolicyRegistry(List.of(
+                new BasicInterestPolicy(), new StudentInterestPolicy(), new PremiumInterestPolicy()));
+    }
 
     @Test
     void registrySelectsPolicyForEachKnownPlanType() {
@@ -23,6 +28,27 @@ class InterestPolicyRegistryTest {
     @Test
     void registryFallsBackToNoInterestForUnknownPlanType() {
         assertThat(registry.policyFor("unknown")).isInstanceOf(NoInterestPolicy.class);
+    }
+
+    @Test
+    void registryAcceptsACustomPolicyAndStillFallsBackForUnknownPlans() {
+        var custom = new InterestPolicy() {
+            @Override
+            public String planType() {
+                return "vip";
+            }
+
+            @Override
+            public double interest(TimeDeposit deposit, long ageDays) {
+                return 42.00;
+            }
+        };
+        var customRegistry = new InterestPolicyRegistry(List.of(custom));
+
+        assertThat(customRegistry.policyFor("vip")).isSameAs(custom);
+        assertThat(customRegistry.policyFor("vip").interest(
+                new TimeDeposit(21, "vip", 1000.00, LocalDate.of(2024, 1, 1)), 31)).isEqualTo(42.00);
+        assertThat(customRegistry.policyFor("basic")).isInstanceOf(NoInterestPolicy.class);
     }
 
     @Test

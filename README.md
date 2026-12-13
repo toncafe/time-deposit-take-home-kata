@@ -1,6 +1,7 @@
 # Time Deposit Kata — Service
 
-A Quarkus 3.40 LTS service built around the untouched `TimeDepositCalculator` from the
+A Quarkus 3.40 LTS service built around the kata's `TimeDepositCalculator`, whose arithmetic is
+preserved bit-identically (only its wiring was refactored), from the
 [Ikigai time-deposit take-home kata](docs/KATA_BRIEF.md). It adds exactly two business
 endpoints, PostgreSQL persistence, an OpenAPI contract, and a full test ladder — without
 changing the calculator's numbers (proven by characterization tests with literal expected
@@ -69,7 +70,8 @@ Why Bruno: [ADR-0004](docs/adr/0004-bruno-e2e.md).
 ## Design
 
 Hexagonal architecture: `domain` (calculator, interest policies, model — framework-free,
-guarded by ArchUnit), `application` (ports, use cases, UTC clock), `api` (JAX-RS +
+guarded by ArchUnit), `application` (ports, use cases, UTC clock), `bootstrap` (wires the
+calculator and policies), `api` (JAX-RS +
 OpenAPI), `persistence` (Flyway + Hibernate ORM). See
 [the ADRs](docs/adr/0001-quarkus.md) and
 [the archived OpenSpec change](openspec/changes/archive/2026-12-12-001-time-deposit-api/proposal.md).

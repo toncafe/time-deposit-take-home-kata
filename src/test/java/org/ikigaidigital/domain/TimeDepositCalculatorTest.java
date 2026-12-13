@@ -9,7 +9,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class TimeDepositCalculatorTest {
 
-    private final TimeDepositCalculator calculator = new TimeDepositCalculator();
+    private final TimeDepositCalculator calculator = calculator();
+
+    private static TimeDepositCalculator calculator() {
+        return new TimeDepositCalculator(new InterestPolicyRegistry(List.of(
+                new BasicInterestPolicy(), new StudentInterestPolicy(), new PremiumInterestPolicy())));
+    }
 
     @Test
     void basicPlanCreditsMonthlyInterestOnLargeBalance() {
