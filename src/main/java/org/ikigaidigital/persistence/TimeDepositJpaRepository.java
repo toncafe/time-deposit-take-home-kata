@@ -1,7 +1,6 @@
 package org.ikigaidigital.persistence;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
 import org.ikigaidigital.application.port.out.TimeDepositRepository;
@@ -15,8 +14,11 @@ public class TimeDepositJpaRepository implements TimeDepositRepository {
     private static final String FIND_ALL_WITH_WITHDRAWALS =
             "SELECT DISTINCT d FROM TimeDepositEntity d LEFT JOIN FETCH d.withdrawals";
 
-    @Inject
-    EntityManager entityManager;
+    private final EntityManager entityManager;
+
+    public TimeDepositJpaRepository(EntityManager entityManager) {
+        this.entityManager = entityManager;
+    }
 
     @Override
     public List<TimeDeposit> findAll() {

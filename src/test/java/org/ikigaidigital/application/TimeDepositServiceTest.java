@@ -10,7 +10,6 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.List;
-import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -27,7 +26,7 @@ class TimeDepositServiceTest {
                 LocalDate.of(2024, 3, 1).atStartOfDay(ZoneOffset.UTC).toInstant(), ZoneOffset.UTC);
         TimeDepositService service = new TimeDepositService(repository, new TimeDepositCalculator(), differentClock);
 
-        List<TimeDeposit> result = service.apply(Optional.of(LocalDate.of(2024, 2, 15)));
+        List<TimeDeposit> result = service.apply(LocalDate.of(2024, 2, 15));
 
         assertThat(result).containsExactly(deposit);
         assertThat(deposit.getBalance()).isEqualTo(1000.83);
@@ -40,7 +39,7 @@ class TimeDepositServiceTest {
         InMemoryTimeDepositRepository repository = new InMemoryTimeDepositRepository(List.of(deposit));
         TimeDepositService service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
 
-        List<TimeDeposit> result = service.apply(Optional.empty());
+        List<TimeDeposit> result = service.apply(null);
 
         assertThat(result).containsExactly(deposit);
         assertThat(deposit.getBalance()).isEqualTo(1000.83);
@@ -53,7 +52,7 @@ class TimeDepositServiceTest {
         InMemoryTimeDepositRepository repository = new InMemoryTimeDepositRepository(List.of(deposit));
         TimeDepositService service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
 
-        List<TimeDeposit> result = service.apply(Optional.of(LocalDate.of(2024, 2, 15)));
+        List<TimeDeposit> result = service.apply(LocalDate.of(2024, 2, 15));
 
         assertThat(repository.saved()).isSameAs(result);
         assertThat(repository.saved()).containsExactly(deposit);
@@ -66,7 +65,7 @@ class TimeDepositServiceTest {
         InMemoryTimeDepositRepository repository = new InMemoryTimeDepositRepository(List.of(deposit));
         TimeDepositService service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
 
-        List<TimeDeposit> result = service.apply(Optional.of(LocalDate.of(2024, 2, 15)));
+        List<TimeDeposit> result = service.apply(LocalDate.of(2024, 2, 15));
 
         assertThat(repository.findAllForUpdateCalls()).isEqualTo(1);
         assertThat(result).containsExactly(deposit);

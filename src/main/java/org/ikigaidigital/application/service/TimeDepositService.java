@@ -11,7 +11,6 @@ import org.ikigaidigital.domain.TimeDepositCalculator;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
 @ApplicationScoped
 public class TimeDepositService implements GetTimeDeposits, ApplyBalanceUpdates {
@@ -32,8 +31,8 @@ public class TimeDepositService implements GetTimeDeposits, ApplyBalanceUpdates 
 
     @Transactional
     @Override
-    public List<TimeDeposit> apply(Optional<LocalDate> asOfDate) {
-        LocalDate asOf = asOfDate.orElseGet(() -> LocalDate.now(clock));
+    public List<TimeDeposit> apply(LocalDate asOfDate) {
+        LocalDate asOf = asOfDate != null ? asOfDate : LocalDate.now(clock);
         List<TimeDeposit> deposits = repository.findAllForUpdate();
         calculator.updateBalance(deposits, asOf);
         repository.saveAll(deposits);

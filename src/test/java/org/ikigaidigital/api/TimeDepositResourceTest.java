@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -51,18 +50,18 @@ class TimeDepositResourceTest {
 
         List<TimeDepositResponse> result = resource.updateBalances("2024-02-15");
 
-        assertThat(apply.received).contains(LocalDate.of(2024, 2, 15));
+        assertThat(apply.received).isEqualTo(LocalDate.of(2024, 2, 15));
         assertThat(result).containsExactly(TimeDepositResponse.from(updated));
     }
 
     @Test
-    void absentDateIsForwardedAsEmpty() {
+    void absentDateIsForwardedAsNull() {
         FakeApplyBalanceUpdates apply = new FakeApplyBalanceUpdates(List.of());
         TimeDepositResource resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
 
         resource.updateBalances(null);
 
-        assertThat(apply.received).isEmpty();
+        assertThat(apply.received).isNull();
         assertThat(apply.calls).isEqualTo(1);
     }
 
@@ -94,14 +93,14 @@ class TimeDepositResourceTest {
     private static final class FakeApplyBalanceUpdates implements ApplyBalanceUpdates {
         private final List<TimeDeposit> result;
         private int calls;
-        private Optional<LocalDate> received;
+        private LocalDate received;
 
         private FakeApplyBalanceUpdates(List<TimeDeposit> result) {
             this.result = result;
         }
 
         @Override
-        public List<TimeDeposit> apply(Optional<LocalDate> asOfDate) {
+        public List<TimeDeposit> apply(LocalDate asOfDate) {
             calls++;
             received = asOfDate;
             return result;
