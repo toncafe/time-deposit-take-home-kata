@@ -62,6 +62,8 @@ curl -X POST 'localhost:8080/api/v1/time-deposits/balance-updates?date=2024-02-1
 cd bruno && bru run --env compose   # e2e against a fresh compose stack (see bruno/README.md)
 ```
 
+If Testcontainers fails under Rancher Desktop or colima, disable Ryuk: `TESTCONTAINERS_RYUK_DISABLED=true ./mvnw verify`.
+
 Why Bruno: [ADR-0004](docs/adr/0004-bruno-e2e.md).
 
 ## Design
@@ -70,12 +72,12 @@ Hexagonal architecture: `domain` (calculator, interest policies, model — frame
 guarded by ArchUnit), `application` (ports, use cases, UTC clock), `api` (JAX-RS +
 OpenAPI), `persistence` (Flyway + Hibernate ORM). See
 [the ADRs](docs/adr/0001-quarkus.md) and
-[the OpenSpec change](openspec/changes/001-time-deposit-api/proposal.md).
+[the archived OpenSpec change](openspec/changes/archive/2026-12-12-001-time-deposit-api/proposal.md).
 
-## Scope exclusions
+## Scope
 
-No auth, no pagination, single currency, withdrawals are read-only, unknown plan types
-persist and earn nothing. Details in [ASSUMPTIONS.md](ASSUMPTIONS.md).
+See [ASSUMPTIONS.md](ASSUMPTIONS.md) for out-of-scope items and the reasoning behind each
+decision.
 
 ## AI-assisted development
 
