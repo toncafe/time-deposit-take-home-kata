@@ -1,7 +1,6 @@
 package org.ikigaidigital.persistence;
 
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.LockModeType;
 import org.ikigaidigital.application.port.out.TimeDepositRepository;
@@ -13,10 +12,13 @@ import java.util.List;
 @ApplicationScoped
 public class TimeDepositJpaRepository implements TimeDepositRepository {
     private static final String FIND_ALL_WITH_WITHDRAWALS =
-            "SELECT DISTINCT d FROM TimeDepositEntity d LEFT JOIN FETCH d.withdrawals";
+            "SELECT DISTINCT d FROM TimeDepositEntity d LEFT JOIN FETCH d.withdrawals ORDER BY d.id";
 
-    @Inject
-    EntityManager entityManager;
+    private final EntityManager entityManager;
+
+    public TimeDepositJpaRepository(EntityManager entityManager) {
+        this.entityManager = entityManager;
+    }
 
     @Override
     public List<TimeDeposit> findAll() {
@@ -38,7 +40,7 @@ public class TimeDepositJpaRepository implements TimeDepositRepository {
     @Override
     public void saveAll(List<TimeDeposit> deposits) {
         for (TimeDeposit deposit : deposits) {
-            TimeDepositEntity entity = entityManager.find(TimeDepositEntity.class, deposit.getId());
+            var entity = entityManager.find(TimeDepositEntity.class, deposit.getId());
             entity.setBalance(BigDecimal.valueOf(deposit.getBalance()));
             entity.setLastInterestAppliedDate(deposit.getLastInterestAppliedDate());
         }

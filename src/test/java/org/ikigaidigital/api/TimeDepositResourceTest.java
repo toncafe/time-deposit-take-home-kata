@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 import java.util.List;
-import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -20,14 +19,14 @@ class TimeDepositResourceTest {
 
     @Test
     void getReturnsMappedDtos() {
-        TimeDeposit deposit = new TimeDeposit(
+        var deposit = new TimeDeposit(
                 7,
                 "premium",
                 1234.56,
                 LocalDate.of(2024, 1, 2),
                 LocalDate.of(2024, 2, 3),
                 List.of(new Withdrawal(50.0, LocalDate.of(2024, 1, 15))));
-        TimeDepositResource resource = new TimeDepositResource(
+        var resource = new TimeDepositResource(
                 new FakeGetTimeDeposits(List.of(deposit)),
                 new FakeApplyBalanceUpdates(List.of()));
 
@@ -44,32 +43,32 @@ class TimeDepositResourceTest {
 
     @Test
     void explicitDateIsForwardedToThePort() {
-        TimeDeposit updated = new TimeDeposit(
+        var updated = new TimeDeposit(
                 1, "basic", 1000.83, LocalDate.of(2024, 1, 1), LocalDate.of(2024, 2, 15));
-        FakeApplyBalanceUpdates apply = new FakeApplyBalanceUpdates(List.of(updated));
-        TimeDepositResource resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
+        var apply = new FakeApplyBalanceUpdates(List.of(updated));
+        var resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
 
         List<TimeDepositResponse> result = resource.updateBalances("2024-02-15");
 
-        assertThat(apply.received).contains(LocalDate.of(2024, 2, 15));
+        assertThat(apply.received).isEqualTo(LocalDate.of(2024, 2, 15));
         assertThat(result).containsExactly(TimeDepositResponse.from(updated));
     }
 
     @Test
-    void absentDateIsForwardedAsEmpty() {
-        FakeApplyBalanceUpdates apply = new FakeApplyBalanceUpdates(List.of());
-        TimeDepositResource resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
+    void absentDateIsForwardedAsNull() {
+        var apply = new FakeApplyBalanceUpdates(List.of());
+        var resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
 
         resource.updateBalances(null);
 
-        assertThat(apply.received).isEmpty();
+        assertThat(apply.received).isNull();
         assertThat(apply.calls).isEqualTo(1);
     }
 
     @Test
     void unparseableDateIsRejectedWithoutCallingThePort() {
-        FakeApplyBalanceUpdates apply = new FakeApplyBalanceUpdates(List.of());
-        TimeDepositResource resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
+        var apply = new FakeApplyBalanceUpdates(List.of());
+        var resource = new TimeDepositResource(new FakeGetTimeDeposits(List.of()), apply);
 
         assertThatThrownBy(() -> resource.updateBalances("not-a-date"))
                 .isInstanceOfSatisfying(BadRequestException.class,
@@ -94,14 +93,14 @@ class TimeDepositResourceTest {
     private static final class FakeApplyBalanceUpdates implements ApplyBalanceUpdates {
         private final List<TimeDeposit> result;
         private int calls;
-        private Optional<LocalDate> received;
+        private LocalDate received;
 
         private FakeApplyBalanceUpdates(List<TimeDeposit> result) {
             this.result = result;
         }
 
         @Override
-        public List<TimeDeposit> apply(Optional<LocalDate> asOfDate) {
+        public List<TimeDeposit> apply(LocalDate asOfDate) {
             calls++;
             received = asOfDate;
             return result;

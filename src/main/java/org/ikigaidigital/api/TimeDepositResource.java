@@ -1,6 +1,5 @@
 package org.ikigaidigital.api;
 
-import jakarta.inject.Inject;
 import jakarta.ws.rs.BadRequestException;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
@@ -23,7 +22,6 @@ import org.ikigaidigital.application.port.in.GetTimeDeposits;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
-import java.util.Optional;
 
 @Path("/api/v1/time-deposits")
 @Produces(MediaType.APPLICATION_JSON)
@@ -32,7 +30,6 @@ public class TimeDepositResource {
     private final GetTimeDeposits getTimeDeposits;
     private final ApplyBalanceUpdates applyBalanceUpdates;
 
-    @Inject
     public TimeDepositResource(GetTimeDeposits getTimeDeposits, ApplyBalanceUpdates applyBalanceUpdates) {
         this.getTimeDeposits = getTimeDeposits;
         this.applyBalanceUpdates = applyBalanceUpdates;
@@ -63,12 +60,12 @@ public class TimeDepositResource {
                 .toList();
     }
 
-    private static Optional<LocalDate> parseDate(String date) {
+    private static LocalDate parseDate(String date) {
         if (date == null) {
-            return Optional.empty();
+            return null;
         }
         try {
-            return Optional.of(LocalDate.parse(date));
+            return LocalDate.parse(date);
         } catch (DateTimeParseException e) {
             throw new BadRequestException("Invalid date: " + date);
         }
