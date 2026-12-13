@@ -2,6 +2,10 @@ package org.ikigaidigital.application;
 
 import org.ikigaidigital.application.port.out.TimeDepositRepository;
 import org.ikigaidigital.application.service.TimeDepositService;
+import org.ikigaidigital.domain.BasicInterestPolicy;
+import org.ikigaidigital.domain.InterestPolicyRegistry;
+import org.ikigaidigital.domain.PremiumInterestPolicy;
+import org.ikigaidigital.domain.StudentInterestPolicy;
 import org.ikigaidigital.domain.TimeDeposit;
 import org.ikigaidigital.domain.TimeDepositCalculator;
 import org.junit.jupiter.api.Test;
@@ -24,7 +28,7 @@ class TimeDepositServiceTest {
         var repository = new InMemoryTimeDepositRepository(List.of(deposit));
         var differentClock = Clock.fixed(
                 LocalDate.of(2024, 3, 1).atStartOfDay(ZoneOffset.UTC).toInstant(), ZoneOffset.UTC);
-        var service = new TimeDepositService(repository, new TimeDepositCalculator(), differentClock);
+        var service = new TimeDepositService(repository, calculator(), differentClock);
 
         List<TimeDeposit> result = service.apply(LocalDate.of(2024, 2, 15));
 
@@ -37,7 +41,7 @@ class TimeDepositServiceTest {
     void absentAsOfDateUsesClockToday() {
         var deposit = new TimeDeposit(2, "basic", 1000.00, LocalDate.of(2024, 1, 1));
         var repository = new InMemoryTimeDepositRepository(List.of(deposit));
-        var service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
+        var service = new TimeDepositService(repository, calculator(), FIXED_CLOCK);
 
         List<TimeDeposit> result = service.apply(null);
 
@@ -50,7 +54,7 @@ class TimeDepositServiceTest {
     void savedDepositsAreTheMutatedList() {
         var deposit = new TimeDeposit(3, "basic", 1000.00, LocalDate.of(2024, 1, 1));
         var repository = new InMemoryTimeDepositRepository(List.of(deposit));
-        var service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
+        var service = new TimeDepositService(repository, calculator(), FIXED_CLOCK);
 
         List<TimeDeposit> result = service.apply(LocalDate.of(2024, 2, 15));
 
@@ -63,7 +67,7 @@ class TimeDepositServiceTest {
     void applyReadsThroughTheForUpdatePath() {
         var deposit = new TimeDeposit(6, "basic", 1000.00, LocalDate.of(2024, 1, 1));
         var repository = new InMemoryTimeDepositRepository(List.of(deposit));
-        var service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
+        var service = new TimeDepositService(repository, calculator(), FIXED_CLOCK);
 
         List<TimeDeposit> result = service.apply(LocalDate.of(2024, 2, 15));
 
@@ -77,10 +81,15 @@ class TimeDepositServiceTest {
         var first = new TimeDeposit(4, "basic", 1000.00, LocalDate.of(2024, 1, 1));
         var second = new TimeDeposit(5, "student", 2000.00, LocalDate.of(2024, 1, 1));
         var repository = new InMemoryTimeDepositRepository(List.of(first, second));
-        var service = new TimeDepositService(repository, new TimeDepositCalculator(), FIXED_CLOCK);
+        var service = new TimeDepositService(repository, calculator(), FIXED_CLOCK);
 
         assertThat(service.all()).containsExactly(first, second);
         assertThat(repository.findAllForUpdateCalls()).isZero();
+    }
+
+    private static TimeDepositCalculator calculator() {
+        return new TimeDepositCalculator(new InterestPolicyRegistry(List.of(
+                new BasicInterestPolicy(), new StudentInterestPolicy(), new PremiumInterestPolicy())));
     }
 
     private static final class InMemoryTimeDepositRepository implements TimeDepositRepository {

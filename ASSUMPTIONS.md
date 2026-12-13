@@ -54,7 +54,7 @@ deployment would need an advisory lock or a queue (ADR-0003).
 
 ## A9 — Unknown plan types persist and earn nothing
 
-A deposit whose `planType` is not `basic`, `student`, or `premium is stored, returned by
+A deposit whose `planType` is not `basic`, `student`, or `premium` is stored, returned by
 the API, and left untouched by balance updates (no `lastInterestAppliedDate`).
 
 ## A10 — lastInterestAppliedDate is recorded when raw interest > 0
@@ -99,5 +99,8 @@ list.
 - PostgreSQL 19 (GA 2026-11-19, supported to 2031) is used for compose and Testcontainers.
   Quarkus 3.40.2's Flyway emits one benign informational warning ("newer than the version
   Flyway has been verified with"); migrations apply cleanly.
+- `saveAll` re-loads each deposit with `find`, which returns the already-managed entity from
+  the persistence context (no extra SELECT). Noted so the per-deposit `find` is not misread
+  as a missed join.
 - Java 17 is the fixed delivery baseline (ADR-0001); the JDK 25 upgrade is a separate
   in-fork PR.

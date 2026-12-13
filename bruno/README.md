@@ -34,3 +34,7 @@ On a fresh seed the assertions expect:
 | 8  | unknown | 750.00      | 750.00 |
 | 9  | basic   | 3000.00     | 3002.50 (2 withdrawals) |
 | 10 | premium | 4000.00     | 4016.67 (1 withdrawal) |
+
+The collection is manual-only: it is not wired into CI and needs a local `bru` install. It
+is a supplement to `./mvnw verify`, not a replacement — the integration suite already covers
+both endpoints against Testcontainers.

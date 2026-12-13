@@ -20,7 +20,7 @@
 - Commit trailer: `Assisted-by: opencode (<model>)` with the real model that produced the change.
 - **Never commit without explicit human approval. Never push — pushes are human-only.**
 - Comments default to zero; one line max, why-not-what.
-- Unknown plan types persist and earn nothing. No auth, no pagination.
+- Unknown plan types persist and earn nothing (A9). No auth, no pagination (A13).
 - `.tmp/` artifacts stay gitignored.
 - **OpenSpec**: one change `001-time-deposit-api`; proposal first, applied through implementation, archived at the end.
 - Decisions are recorded as ADRs in `docs/adr/`; ambiguities go to `ASSUMPTIONS.md`.

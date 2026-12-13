@@ -3,7 +3,6 @@ package org.ikigaidigital.persistence;
 import org.ikigaidigital.domain.TimeDeposit;
 import org.ikigaidigital.domain.Withdrawal;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 public final class TimeDepositMapper {
@@ -23,28 +22,7 @@ public final class TimeDepositMapper {
                 withdrawals);
     }
 
-    public static TimeDepositEntity toEntity(TimeDeposit deposit) {
-        var entity = new TimeDepositEntity(
-                deposit.getId(),
-                deposit.getPlanType(),
-                deposit.getOpenedDate(),
-                deposit.getLastInterestAppliedDate(),
-                BigDecimal.valueOf(deposit.getBalance()));
-        entity.setWithdrawals(deposit.getWithdrawals().stream()
-                .map(withdrawal -> withdrawalToEntity(entity, withdrawal))
-                .toList());
-        return entity;
-    }
-
     private static Withdrawal withdrawalToDomain(WithdrawalEntity entity) {
-        return new Withdrawal(entity.getAmount().doubleValue(), entity.getDate());
-    }
-
-    private static WithdrawalEntity withdrawalToEntity(TimeDepositEntity deposit, Withdrawal withdrawal) {
-        return new WithdrawalEntity(
-                null,
-                deposit,
-                BigDecimal.valueOf(withdrawal.amount()),
-                withdrawal.date());
+        return new Withdrawal(entity.getId(), entity.getAmount().doubleValue(), entity.getDate());
     }
 }

@@ -72,6 +72,7 @@ class TimeDepositApiIntegrationTest {
         assertThat(json.getDouble("[0].balance")).isEqualTo(2500.00);
         assertThat(json.getString("[0].openedDate")).isEqualTo("2024-01-01");
         assertThat(json.getString("[0].lastInterestAppliedDate")).isNull();
+        assertThat(json.getInt("[0].withdrawals[0].id")).isEqualTo(1);
         assertThat(json.getDouble("[0].withdrawals[0].amount")).isEqualTo(25.00);
         assertThat(json.getString("[0].withdrawals[0].date")).isEqualTo("2024-01-05");
     }

@@ -25,7 +25,7 @@ class TimeDepositResourceTest {
                 1234.56,
                 LocalDate.of(2024, 1, 2),
                 LocalDate.of(2024, 2, 3),
-                List.of(new Withdrawal(50.0, LocalDate.of(2024, 1, 15))));
+                List.of(new Withdrawal(1, 50.0, LocalDate.of(2024, 1, 15))));
         var resource = new TimeDepositResource(
                 new FakeGetTimeDeposits(List.of(deposit)),
                 new FakeApplyBalanceUpdates(List.of()));
@@ -38,7 +38,7 @@ class TimeDepositResourceTest {
                 1234.56,
                 LocalDate.of(2024, 1, 2),
                 LocalDate.of(2024, 2, 3),
-                List.of(new WithdrawalResponse(50.0, LocalDate.of(2024, 1, 15)))));
+                List.of(new WithdrawalResponse(1, 50.0, LocalDate.of(2024, 1, 15)))));
     }
 
     @Test

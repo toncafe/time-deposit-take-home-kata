@@ -1,4 +1,4 @@
-package org.ikigaidigital.api;
+package org.ikigaidigital.bootstrap;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.enterprise.inject.Produces;
