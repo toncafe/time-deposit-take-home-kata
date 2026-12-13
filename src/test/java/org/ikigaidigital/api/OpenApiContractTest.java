@@ -72,6 +72,59 @@ class OpenApiContractTest {
                 "id", "planType", "balance", "openedDate", "lastInterestAppliedDate", "withdrawals");
     }
 
+    @Test
+    void postDocumentsBadRequestForUnparseableDate() throws IOException {
+        Map<String, Object> post = operation(loadSpec(), "/api/v1/time-deposits/balance-updates", "post");
+
+        Map<String, Object> responses = object(post.get("responses"));
+
+        assertThat(responses).containsKey("400");
+        assertThat(object(responses.get("400"))).containsKey("description");
+    }
+
+    @Test
+    void lastInterestAppliedDateMayBeNull() throws IOException {
+        Map<String, Object> root = loadSpec();
+        Map<String, Object> get = operation(root, "/api/v1/time-deposits", "get");
+        Map<String, Object> depositSchema = dereference(root, object(responseSchema(get).get("items")));
+
+        Map<String, Object> lastInterestAppliedDate = property(depositSchema, "lastInterestAppliedDate");
+        assertThat(permitsNull(root, lastInterestAppliedDate))
+                .as("lastInterestAppliedDate must permit null")
+                .isTrue();
+
+        Map<String, Object> openedDate = property(depositSchema, "openedDate");
+        assertThat(permitsNull(root, openedDate))
+                .as("openedDate must stay non-nullable")
+                .isFalse();
+
+        Map<String, Object> withdrawals = property(depositSchema, "withdrawals");
+        Map<String, Object> withdrawalSchema = dereference(root, object(withdrawals.get("items")));
+        Map<String, Object> withdrawalDate = property(withdrawalSchema, "date");
+        assertThat(permitsNull(root, withdrawalDate))
+                .as("withdrawal date must stay non-nullable")
+                .isFalse();
+    }
+
+    private static Map<String, Object> property(Map<String, Object> schema, String name) {
+        return object(properties(schema).get(name));
+    }
+
+    private static boolean permitsNull(Map<String, Object> root, Map<String, Object> schema) {
+        return declaresNull(schema) || declaresNull(dereference(root, schema));
+    }
+
+    private static boolean declaresNull(Map<String, Object> schema) {
+        if (Boolean.TRUE.equals(schema.get("nullable"))) {
+            return true;
+        }
+        Object type = schema.get("type");
+        if (type instanceof List<?> types) {
+            return types.contains("string") && types.contains("null");
+        }
+        return false;
+    }
+
     @SuppressWarnings("unchecked")
     private static Map<String, Object> loadSpec() throws IOException {
         try (var reader = Files.newBufferedReader(COMMITTED_SPEC)) {

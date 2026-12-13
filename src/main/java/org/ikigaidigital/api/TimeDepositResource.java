@@ -50,6 +50,7 @@ public class TimeDepositResource {
     @APIResponse(responseCode = "200", description = "Updated time deposits",
             content = @Content(mediaType = MediaType.APPLICATION_JSON,
                     schema = @Schema(type = SchemaType.ARRAY, implementation = TimeDepositResponse.class)))
+    @APIResponse(responseCode = "400", description = "Invalid date")
     public List<TimeDepositResponse> updateBalances(
             @Parameter(name = "date", in = ParameterIn.QUERY, required = false,
                     description = "As-of date in ISO-8601 (yyyy-MM-dd); defaults to today in UTC",

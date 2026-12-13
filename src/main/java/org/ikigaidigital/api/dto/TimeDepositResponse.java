@@ -1,5 +1,6 @@
 package org.ikigaidigital.api.dto;
 
+import org.eclipse.microprofile.openapi.annotations.media.Schema;
 import org.ikigaidigital.domain.TimeDeposit;
 
 import java.time.LocalDate;
@@ -10,7 +11,7 @@ public record TimeDepositResponse(
         String planType,
         Double balance,
         LocalDate openedDate,
-        LocalDate lastInterestAppliedDate,
+        @Schema(nullable = true) LocalDate lastInterestAppliedDate,
         List<WithdrawalResponse> withdrawals) {
 
     public static TimeDepositResponse from(TimeDeposit deposit) {

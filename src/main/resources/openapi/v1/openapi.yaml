@@ -27,7 +27,12 @@ components:
         openedDate:
           $ref: "#/components/schemas/LocalDate"
         lastInterestAppliedDate:
-          $ref: "#/components/schemas/LocalDate"
+          type:
+          - string
+          - "null"
+          anyOf:
+          - $ref: "#/components/schemas/LocalDate"
+          - type: "null"
         withdrawals:
           type: array
           items:
@@ -80,6 +85,8 @@ paths:
                 type: array
                 items:
                   $ref: "#/components/schemas/TimeDepositResponse"
+        "400":
+          description: Invalid date
 servers:
 - url: http://localhost:8080
   description: Auto generated value
