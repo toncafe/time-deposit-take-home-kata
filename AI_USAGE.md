@@ -30,30 +30,30 @@ All models run via the `ollama-cloud` provider (OpenCode):
 
 ## Usage (project-scoped `opencode stats`)
 
-Recorded at the end of the mainline implementation:
+Recorded 2026-12-13 after the review-fix round:
 
 | Metric | Value |
 |---|---|
 | Sessions | 1 |
-| Subagent runs | 31 |
-| Steps | 777 |
-| Input tokens | 1,241,561 |
-| Output tokens | 435,642 |
-| Cache-read tokens | 48,685,895 |
-| API cost (ollama-cloud) | $1.66 |
+| Subagent runs | 57 |
+| Steps | 1,290 |
+| Input tokens | 2,264,008 |
+| Output tokens | 770,323 |
+| Cache-read tokens | 76,169,330 |
+| API cost (ollama-cloud) | $3.23 |
 
 Per model:
 
 | Model | Steps | Input | Output | Cost |
 |---|---|---|---|---|
-| deepseek-v4-pro:0813 (max) | 207 | 327,345 | 108,240 | $0.95 |
-| deepseek-v4-pro:0813 (default) | 135 | 283,355 | 81,188 | $0.39 |
-| deepseek-v4.1-flash:1017 | 417 | 548,461 | 245,014 | $0.30 |
-| gemma4:31b | 18 | 82,400 | 1,200 | $0.02 |
+| deepseek-v4-pro:0813 (max) | 388 | 768,702 | 249,175 | $1.99 |
+| deepseek-v4.1-flash:1017 | 629 | 778,800 | 338,314 | $0.40 |
+| deepseek-v4-pro:0813 (default) | 240 | 555,932 | 179,935 | $0.82 |
+| gemma4:31b | 34 | 161,337 | 3,355 | $0.03 |
 
 ## Cost
 
-- API spend above: **~$1.66** (ollama-cloud).
+- API spend above: **~$3.23** (ollama-cloud).
 - Subscription: **Pro plan, $20/month**.
 
 Total spend for this exercise is dominated by the subscription, not API usage.
