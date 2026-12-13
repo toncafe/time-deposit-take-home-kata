@@ -13,6 +13,10 @@ import java.util.List;
 public class TimeDepositJpaRepository implements TimeDepositRepository {
     private static final String FIND_ALL_WITH_WITHDRAWALS =
             "SELECT DISTINCT d FROM TimeDepositEntity d LEFT JOIN FETCH d.withdrawals ORDER BY d.id";
+    private static final String FIND_ALL_IDS = "SELECT d.id FROM TimeDepositEntity d ORDER BY d.id";
+    private static final String FIND_BY_IDS_WITH_WITHDRAWALS =
+            "SELECT DISTINCT d FROM TimeDepositEntity d LEFT JOIN FETCH d.withdrawals"
+                    + " WHERE d.id IN :ids ORDER BY d.id";
 
     private final EntityManager entityManager;
 
@@ -30,8 +34,14 @@ public class TimeDepositJpaRepository implements TimeDepositRepository {
 
     @Override
     public List<TimeDeposit> findAllForUpdate() {
-        return entityManager.createQuery(FIND_ALL_WITH_WITHDRAWALS, TimeDepositEntity.class)
+        List<Integer> ids = entityManager.createQuery(FIND_ALL_IDS, Integer.class)
                 .setLockMode(LockModeType.PESSIMISTIC_WRITE)
+                .getResultList();
+        if (ids.isEmpty()) {
+            return List.of();
+        }
+        return entityManager.createQuery(FIND_BY_IDS_WITH_WITHDRAWALS, TimeDepositEntity.class)
+                .setParameter("ids", ids)
                 .getResultList().stream()
                 .map(TimeDepositMapper::toDomain)
                 .toList();
