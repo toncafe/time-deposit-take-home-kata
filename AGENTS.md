@@ -4,7 +4,7 @@
 
 - **Java 17** base (JDK 25 lands in a follow-up in-fork PR; if the Quarkus 3.40 codestart reports a higher minimum Java, use that floor instead), **Quarkus 3.40.x LTS**, **Maven** (`./mvnw`)
 - **PostgreSQL** (Docker Compose), **Flyway** (forward-only), **Hibernate ORM** (no Panache active record)
-- JUnit 5 + AssertJ, **Testcontainers** for integration tests
+- **JUnit Jupiter 6 (Quarkus-BOM-managed) + AssertJ**, **Testcontainers** for integration tests
 - OpenAPI contract from MicroProfile annotations, generated spec committed, served by SmallRye at `/q/swagger-ui`
 
 ## Source of truth
@@ -27,6 +27,6 @@
 
 ## Test conventions
 
-- Unit tests: JUnit 5 + plain Mockito where needed; no QuarkusTest required.
+- Unit tests: JUnit Jupiter (BOM-managed) + plain Mockito where needed; no QuarkusTest required.
 - Integration tests: `@QuarkusTest` against an explicit Testcontainers PostgreSQL container via `QuarkusTestResourceLifecycleManager`. Do not rely on Dev Services.
 - Never accept HTTP 500 as valid in test helpers. Happy and sad paths for every endpoint.
